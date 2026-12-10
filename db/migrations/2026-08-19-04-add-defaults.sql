@@ -1,0 +1,22 @@
+-- Set default value for organization_id to fallback to active tenant context or default org
+ALTER TABLE users ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE trucks ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE trailers ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE drivers ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE loads ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE chat_channels ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE maintenance_records ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE maintenance_reminders ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE customers ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE invoices ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE expenses ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE payments ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE accounts_payable ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE vendor_payments ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE bank_accounts ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE trips ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE frequent_addresses ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE vendors ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE activity_logs ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE quote_requests ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);
+ALTER TABLE driver_applications ALTER COLUMN organization_id SET DEFAULT COALESCE(NULLIF(current_setting('app.current_tenant', true), '')::UUID, 'de305d54-75b4-431b-adb2-eb6b9e546013'::UUID);

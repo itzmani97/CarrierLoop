@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "AI English Refiner",
+  "version": "1.0",
+  "description": "Revise broken English into perfect, professional grammar using Gemini AI.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "https://api.openai.com/*",
+    "https://openrouter.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.jpg"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "128": "icon.jpg"
+  }
+}

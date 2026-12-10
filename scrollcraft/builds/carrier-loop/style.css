@@ -1,0 +1,284 @@
+/* ============================================================================
+   style.css: Carrier Loop TMS - Light Compact Split Stage
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;600&family=Geist:wght@400;500;600&family=Instrument+Sans:wght@600;700&display=swap');
+
+:root {
+  --sc-canvas:      #f8fafc;   /* Crisp light cool grey */
+  --sc-surface-left: #f1f5f9;  /* Muted light grey for legacy column */
+  --sc-surface-right:#ffffff;  /* Pure white for Carrier Loop column */
+  --sc-ink:         #0f172a;   /* Dark slate ink */
+  --sc-ink-soft:    #475569;   /* Muted slate-600 */
+  --sc-accent:      #2563eb;   /* Premium Royal Blue */
+  --sc-accent-soft: #3b82f6;   /* Light blue */
+  --sc-error:       #dc2626;   /* Rich red for legacy limits */
+  --sc-success:     #16a34a;   /* Rich green for success logs */
+  --sc-border:      rgba(15, 23, 42, 0.08);
+  --sc-mono:        "Geist Mono", monospace;
+}
+
+body {
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--sc-ink);
+  background-color: var(--sc-canvas);
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* --- Layout Elements --- */
+.split-stage-wrapper {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.col-half {
+  height: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 6%;
+  transition: width 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+  overflow: hidden;
+}
+
+/* Left: Capped Legacy Column */
+.col-legacy {
+  width: 50%;
+  background-color: var(--sc-surface-left);
+  border-right: 1px solid var(--sc-border);
+}
+
+/* Right: Carrier Loop Column */
+.col-loop {
+  width: 50%;
+  background-color: var(--sc-surface-right);
+}
+
+/* Vertical Divider line */
+.split-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: var(--sc-border);
+  z-index: 10;
+  transition: left 0.15s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* --- Compact Typography --- */
+h1.display-title {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: clamp(1.8rem, 2.8vw, 3.2rem);  /* Reduced from 5rem */
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 var(--sc-3) 0;
+  text-wrap: balance;
+}
+
+h2.section-subtitle {
+  font-family: "Instrument Sans", sans-serif;
+  font-size: clamp(1.3rem, 2vw, 2.2rem);    /* Reduced from 3rem */
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--sc-3) 0;
+}
+
+.mono-tag {
+  font-family: var(--sc-mono);
+  font-size: 10px;
+  color: var(--sc-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--sc-2);
+  display: block;
+}
+
+.prose-desc {
+  font-size: clamp(0.9rem, 1vw, 1.05rem);    /* Muted sizing */
+  color: var(--sc-ink-soft);
+  line-height: 1.5;
+  margin: 0 0 var(--sc-4) 0;
+  max-width: 52ch;
+}
+
+/* --- Navigation Folio --- */
+.folio-header {
+  position: fixed;
+  top: var(--sc-4);
+  left: var(--sc-5);
+  right: var(--sc-5);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.folio-wordmark {
+  font-family: "Instrument Sans", sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  color: var(--sc-ink);
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+.folio-index {
+  font-family: var(--sc-mono);
+  font-size: 10px;
+  color: var(--sc-ink-soft);
+}
+
+/* --- Section Act Styles --- */
+section[data-sc-act] {
+  width: 100%;
+}
+
+.sc-stage {
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Act 2 Tension Log layout */
+.tension-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sc-3);
+  margin-top: var(--sc-3);
+}
+
+.tension-log-item {
+  border-bottom: 1px solid var(--sc-border);
+  padding-bottom: var(--sc-2);
+  font-size: 0.9rem;
+}
+
+.tension-log-item:last-child {
+  border-bottom: none;
+}
+
+.log-status {
+  font-family: var(--sc-mono);
+  font-size: 9px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: var(--sc-r-sm);
+  margin-right: var(--sc-2);
+}
+
+.log-err {
+  background-color: rgba(220, 38, 38, 0.08);
+  color: var(--sc-error);
+  border: 1px solid rgba(220, 38, 38, 0.15);
+}
+
+.log-success {
+  background-color: rgba(22, 163, 74, 0.08);
+  color: var(--sc-success);
+  border: 1px solid rgba(22, 163, 74, 0.15);
+}
+
+/* Act 3 Collapse Interface */
+.collapse-cta-box {
+  border: 1px solid var(--sc-border);
+  background-color: rgba(15, 23, 42, 0.01);
+  padding: var(--sc-5);
+  border-radius: var(--sc-r-md);
+  margin-top: var(--sc-3);
+  max-width: 400px;
+}
+
+.collapse-cta-box:hover {
+  border-color: rgba(15, 23, 42, 0.06);
+}
+
+.real-input-wrapper {
+  display: flex;
+  border: 1px solid var(--sc-border);
+  background-color: #ffffff;
+  border-radius: var(--sc-r-sm);
+  padding: 3px;
+  margin-top: var(--sc-3);
+}
+
+.real-input-wrapper:focus-within {
+  border-color: var(--sc-accent);
+}
+
+.real-email-input {
+  background: none;
+  border: none;
+  color: var(--sc-ink);
+  font-family: var(--sc-font-text);
+  font-size: 13px;
+  padding: var(--sc-2) var(--sc-3);
+  outline: none;
+  flex-grow: 1;
+}
+
+.real-submit-button {
+  background-color: var(--sc-accent);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--sc-r-sm);
+  padding: var(--sc-2) var(--sc-4);
+  font-weight: 600;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color var(--sc-d-fast) var(--sc-ease-out);
+}
+
+.real-submit-button:hover {
+  background-color: var(--sc-accent-soft);
+}
+
+/* Custom indicator bubbles */
+.status-indicator-container {
+  display: flex;
+  gap: var(--sc-2);
+  margin-top: var(--sc-3);
+}
+
+.indicator-bubble {
+  font-family: var(--sc-mono);
+  font-size: 10px;
+  background-color: rgba(15, 23, 42, 0.02);
+  border: 1px solid var(--sc-border);
+  padding: 4px 10px;
+  border-radius: var(--sc-r-pill);
+}
+
+/* --- Scrollcraft Cue Driven Transitions --- */
+[data-sc-cue] {
+  opacity: 0;
+  transform: translate3d(0, 1.5vh, 0);
+  transition: opacity var(--sc-d-slow) var(--sc-ease-out), transform var(--sc-d-slow) var(--sc-ease-out);
+}
+
+@media (max-width: 768px) {
+  .split-stage-wrapper {
+    flex-direction: column;
+  }
+  .col-half {
+    width: 100% !important;
+    height: 50% !important;
+    padding: var(--sc-4);
+  }
+  .col-legacy {
+    border-right: none;
+    border-bottom: 1px solid var(--sc-border);
+  }
+  .split-divider {
+    display: none;
+  }
+}

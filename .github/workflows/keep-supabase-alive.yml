@@ -1,0 +1,29 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Runs at 00:00 every Tuesday and Friday (every 3-4 days)
+    - cron: '0 0 * * 2,5'
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+jobs:
+  ping-db:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          cd backend
+          npm install pg
+
+      - name: Ping Supabase Database
+        env:
+          SUPABASE_DATABASE_URL: ${{ secrets.SUPABASE_DATABASE_URL }}
+        run: node backend/src/scripts/ping-supabase.js

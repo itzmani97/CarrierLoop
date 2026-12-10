@@ -1,0 +1,114 @@
+/* ─── Loads By Stage ────────────────────────────────────────────────── */
+.lbs-section {
+  padding: 1.5rem 1.75rem;
+}
+
+.lbs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.lbs-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text, #1e293b);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.lbs-total-badge {
+  background: var(--surface-2, #e2e8f0);
+  color: var(--text-dim, #64748b);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+
+.lbs-empty {
+  color: var(--text-dim, #94a3b8);
+  font-size: 0.875rem;
+  text-align: center;
+  padding: 2rem 0;
+}
+
+/* Grid of cards */
+.lbs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.875rem;
+}
+
+/* Individual stage card */
+.lbs-card {
+  position: relative;
+  background: var(--surface, #ffffff);
+  border: 1.5px solid color-mix(in srgb, var(--stage-color) 30%, transparent);
+  border-radius: 14px;
+  padding: 1rem 0.875rem 0.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow:
+    0 1px 3px rgba(0,0,0,0.06),
+    inset 0 1px 0 rgba(255,255,255,0.7);
+}
+
+.lbs-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--stage-color) 7%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lbs-card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 8px 20px color-mix(in srgb, var(--stage-color) 20%, transparent),
+    0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* Top row: icon + count */
+.lbs-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.lbs-icon {
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.15));
+}
+
+.lbs-count {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--stage-color);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+
+/* Stage label */
+.lbs-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+  line-height: 1.3;
+}
+
+

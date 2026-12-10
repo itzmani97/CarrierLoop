@@ -1,0 +1,46 @@
+import { query } from "../../db/pool.js";
+
+export async function summary() {
+  const [stageCounts, onTime, idleTrucks, riskLoads, monthlyFinance] = await Promise.all([
+    query("SELECT stage, COUNT(*)::int AS count FROM loads GROUP BY stage ORDER BY stage"),
+    query(
+      `SELECT
+        CASE WHEN COUNT(*) = 0 THEN 100
+             ELSE ROUND((SUM(CASE WHEN delivered_at <= delivery_datetime THEN 1 ELSE 0 END)::numeric / COUNT(*)) * 100, 2)
+        END AS on_time_percentage
+       FROM loads
+       WHERE stage IN ('Delivered', 'Invoiced', 'Paid')`
+    ),
+    query("SELECT COUNT(*)::int AS idle_trucks FROM trucks WHERE status = 'idle' OR status = 'available'"),
+    query(
+      `SELECT COUNT(*)::int AS loads_at_risk
+       FROM loads
+       WHERE (
+         delivery_datetime <= NOW() + INTERVAL '6 hours'
+         AND stage NOT IN ('Delivered', 'Invoiced', 'Paid')
+       )
+       OR (
+         customs_cleared_at IS NULL
+         AND border_eta IS NOT NULL
+         AND border_eta <= NOW() + INTERVAL '4 hours'
+       )`
+    ),
+    query(
+      `SELECT
+          COALESCE(SUM(rate),0) AS monthly_revenue,
+          COALESCE(SUM(p.net_profit_per_load),0) AS monthly_profit
+       FROM loads l
+       LEFT JOIN load_profitability p ON p.load_id = l.id
+       WHERE DATE_TRUNC('month', l.delivery_datetime) = DATE_TRUNC('month', NOW())`
+    )
+  ]);
+
+  return {
+    loads_by_stage: stageCounts.rows,
+    on_time_percentage: Number(onTime.rows[0]?.on_time_percentage || 0),
+    trucks_idle: Number(idleTrucks.rows[0]?.idle_trucks || 0),
+    loads_at_risk: Number(riskLoads.rows[0]?.loads_at_risk || 0),
+    monthly_revenue: Number(monthlyFinance.rows[0]?.monthly_revenue || 0),
+    monthly_profit: Number(monthlyFinance.rows[0]?.monthly_profit || 0)
+  };
+}

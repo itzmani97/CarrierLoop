@@ -1,0 +1,1 @@
+ALTER TABLE trucks ADD COLUMN IF NOT EXISTS tag_number TEXT;

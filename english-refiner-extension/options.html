@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>AI English Refiner Settings</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 32px;
+      width: 420px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 0;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      margin-top: 0;
+      margin-bottom: 24px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #60a5fa;
+      text-transform: uppercase;
+    }
+    input, select {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-size: 0.85rem;
+      outline: none;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      border-color: rgba(96, 165, 250, 0.4);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.15);
+    }
+    select option {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    button {
+      width: 100%;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      transition: all 0.2s ease;
+    }
+    button:hover {
+      background: #3b82f6;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-align: center;
+      height: 16px;
+    }
+    .success {
+      color: #10b981;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .instructions {
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 24px;
+      padding-top: 20px;
+      font-size: 0.78rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+    .instructions a {
+      color: #60a5fa;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .instructions a:hover {
+      text-decoration: underline;
+    }
+    .instructions ol {
+      margin: 8px 0 0 0;
+      padding-left: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>English Refiner AI Settings</h1>
+    <p>Choose your preferred AI API provider and configure its settings.</p>
+    
+    <div class="form-group">
+      <label for="api-provider">API Provider</label>
+      <select id="api-provider">
+        <option value="openrouter">OpenRouter (Free / Paid)</option>
+        <option value="openai">OpenAI ChatGPT</option>
+        <option value="gemini">Google Gemini (Free & Fast)</option>
+      </select>
+    </div>
+
+    <!-- OpenRouter Settings Section -->
+    <div id="openrouter-section">
+      <div class="form-group">
+        <label for="api-key">OpenRouter API Key</label>
+        <input type="password" id="api-key" placeholder="Enter your OpenRouter API key (sk-or-...).">
+      </div>
+      
+      <div class="instructions">
+        <strong>How to get a Free OpenRouter API Key:</strong>
+        <ol>
+          <li>Go to the <a href="https://openrouter.ai/" target="_blank">OpenRouter Website</a>.</li>
+          <li>Sign in and go to your **Settings** -> **Keys** (or click **Create Key**).</li>
+          <li>Copy the generated key (starts with `sk-or-`) and paste it into the field above.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- OpenAI Settings Section -->
+    <div id="openai-section" class="hidden">
+      <div class="form-group">
+        <label for="openai-key">OpenAI API Key</label>
+        <input type="password" id="openai-key" placeholder="Enter your OpenAI API key (sk-...).">
+      </div>
+      
+      <div class="form-group">
+        <label for="openai-model">OpenAI Model</label>
+        <select id="openai-model">
+          <option value="gpt-4o-mini">gpt-4o-mini (Recommended - Fast & Cheap)</option>
+          <option value="gpt-4o">gpt-4o (High Quality)</option>
+          <option value="gpt-3.5-turbo">gpt-3.5-turbo (Legacy)</option>
+        </select>
+      </div>
+      
+      <div class="instructions">
+        <strong>How to get an OpenAI API Key:</strong>
+        <ol>
+          <li>Go to the <a href="https://platform.openai.com/" target="_blank">OpenAI Platform</a>.</li>
+          <li>Sign in, navigate to **API Keys**, and click **Create new secret key**.</li>
+          <li>Ensure your account has billing credits at the **Billing** tab.</li>
+          <li>Paste the key (starts with `sk-`) into the field above.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Gemini Settings Section -->
+    <div id="gemini-section" class="hidden">
+      <div class="form-group">
+        <label for="gemini-key">Gemini API Key</label>
+        <input type="password" id="gemini-key" placeholder="Enter your Gemini API key...">
+      </div>
+      
+      <div class="instructions">
+        <strong>How to get a Free Gemini API Key:</strong>
+        <ol>
+          <li>Go to the <a href="https://aistudio.google.com/" target="_blank">Google AI Studio</a>.</li>
+          <li>Sign in with your Google account.</li>
+          <li>Click **Get API key** in the top left.</li>
+          <li>Create an API key in a new or existing project and paste it above.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div style="margin-top: 24px;">
+      <button id="save-btn">Save Settings</button>
+    </div>
+    <div class="status" id="status-msg"></div>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

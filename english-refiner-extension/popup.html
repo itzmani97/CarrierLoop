@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>English Refiner AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="title-section">
+        <img class="logo" src="icon.jpg" alt="Logo">
+        <h2>English Refiner AI</h2>
+      </div>
+      <button class="settings-btn" id="go-to-settings" title="Settings">⚙️</button>
+    </div>
+
+    <!-- API Key Notice (Shown if not set) -->
+    <div class="key-notice hidden" id="api-key-notice">
+      <span id="api-key-notice-text">⚠️ API key is not configured.</span>
+      <a href="#" id="setup-key-link">Configure now</a>
+    </div>
+
+    <div class="content">
+      <textarea id="raw-text" placeholder="Type or paste your text here (e.g. lokesh is going to pickup)..."></textarea>
+      
+      <button class="refine-btn" id="refine-btn">
+        <span id="btn-text">Refine English</span>
+        <span class="spinner hidden" id="btn-spinner"></span>
+      </button>
+
+      <div class="error-container hidden" id="error-container"></div>
+
+      <div class="result-container hidden" id="result-container">
+        <div class="result-header">
+          <span>REVISED TEXT</span>
+          <button class="copy-btn" id="copy-btn">Copy</button>
+        </div>
+        <div class="result-text" id="result-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

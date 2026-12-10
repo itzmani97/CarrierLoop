@@ -1,0 +1,251 @@
+import { query } from "../../db/pool.js";
+
+const baseSelect = `
+SELECT l.*,
+       t.unit_number AS truck_unit,
+       tr.trailer_number,
+       d.full_name AS driver_name
+FROM loads l
+LEFT JOIN trucks t ON t.id = l.assigned_truck
+LEFT JOIN trailers tr ON tr.id = l.assigned_trailer
+LEFT JOIN drivers d ON d.id = l.assigned_driver
+`;
+
+export async function listLoads() {
+  return query(`${baseSelect} ORDER BY l.created_at DESC`);
+}
+
+export async function getLoad(id) {
+  return query(`${baseSelect} WHERE l.id = $1`, [id]);
+}
+
+export async function createLoad(data, userId) {
+  const result = await query(
+    `INSERT INTO loads (
+      load_id, broker_name, pickup_city, pickup_datetime, pickup_window_end, delivery_city, delivery_datetime, delivery_window_end,
+      rate, currency, miles, customs_broker, assigned_truck, assigned_trailer, assigned_driver, stage,
+      border_eta, customs_cleared_at
+    ) VALUES (
+      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18
+    ) RETURNING *`,
+    [
+      data.load_id,
+      data.broker_name,
+      data.pickup_city,
+      data.pickup_datetime,
+      data.pickup_window_end || null,
+      data.delivery_city,
+      data.delivery_datetime,
+      data.delivery_window_end || null,
+      data.rate,
+      data.currency || "USD",
+      data.miles,
+      data.customs_broker || null,
+      data.assigned_truck || null,
+      data.assigned_trailer || null,
+      data.assigned_driver || null,
+      data.stage,
+      data.border_eta || null,
+      data.customs_cleared_at || null
+    ]
+  );
+
+  const load = result.rows[0];
+  await query(
+    `INSERT INTO load_assignment_history (load_id, old_trailer_id, new_trailer_id, old_truck_id, new_truck_id,
+      old_driver_id, new_driver_id, reason, changed_by)
+     VALUES ($1, NULL, $2, NULL, $3, NULL, $4, $5, $6)`,
+    [load.id, load.assigned_trailer, load.assigned_truck, load.assigned_driver, "Initial assignment", userId]
+  );
+
+  return load;
+}
+
+export async function updateLoad(id, data) {
+  const result = await query(
+    `UPDATE loads
+     SET load_id = $1,
+         broker_name = $2,
+         pickup_city = $3,
+         pickup_datetime = $4,
+         pickup_window_end = $5,
+         delivery_city = $6,
+         delivery_datetime = $7,
+         delivery_window_end = $8,
+         rate = $9,
+         currency = $10,
+         miles = $11,
+         customs_broker = $12,
+         assigned_truck = $13,
+         assigned_trailer = $14,
+         assigned_driver = $15,
+         stage = $16,
+         border_eta = $17,
+         customs_cleared_at = $18,
+         delivered_at = CASE WHEN $16 = 'Delivered' THEN COALESCE(delivered_at, NOW()) ELSE delivered_at END,
+         updated_at = NOW()
+     WHERE id = $19
+     RETURNING *`,
+    [
+      data.load_id,
+      data.broker_name,
+      data.pickup_city,
+      data.pickup_datetime,
+      data.pickup_window_end || null,
+      data.delivery_city,
+      data.delivery_datetime,
+      data.delivery_window_end || null,
+      data.rate,
+      data.currency || "USD",
+      data.miles,
+      data.customs_broker || null,
+      data.assigned_truck || null,
+      data.assigned_trailer || null,
+      data.assigned_driver || null,
+      data.stage,
+      data.border_eta || null,
+      data.customs_cleared_at || null,
+      id
+    ]
+  );
+  return result.rows[0];
+}
+
+export async function updateAssignment(id, data, userId) {
+  const current = await query("SELECT * FROM loads WHERE id = $1", [id]);
+  if (!current.rows[0]) return null;
+  const old = current.rows[0];
+
+  const result = await query(
+    `UPDATE loads
+     SET assigned_truck = $1, assigned_trailer = $2, assigned_driver = $3, stage = 'Assigned', updated_at = NOW()
+     WHERE id = $4
+     RETURNING *`,
+    [data.assigned_truck || null, data.assigned_trailer || null, data.assigned_driver || null, id]
+  );
+
+  await query(
+    `INSERT INTO load_assignment_history (load_id, old_trailer_id, new_trailer_id, old_truck_id, new_truck_id,
+      old_driver_id, new_driver_id, reason, changed_by)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    [
+      id,
+      old.assigned_trailer,
+      data.assigned_trailer || null,
+      old.assigned_truck,
+      data.assigned_truck || null,
+      old.assigned_driver,
+      data.assigned_driver || null,
+      "Dispatcher assignment update",
+      userId
+    ]
+  );
+
+  return result.rows[0];
+}
+
+export async function relayHandoff(id, payload, userId) {
+  const current = await query("SELECT * FROM loads WHERE id = $1", [id]);
+  if (!current.rows[0]) return null;
+  const old = current.rows[0];
+
+  const nextTruckId =
+    payload.new_truck_id === undefined ? old.assigned_truck : payload.new_truck_id || null;
+
+  const result = await query(
+    `UPDATE loads
+     SET assigned_driver = $1,
+         assigned_truck = $2,
+         stage = 'Assigned',
+         updated_at = NOW()
+     WHERE id = $3
+     RETURNING *`,
+    [payload.new_driver_id, nextTruckId, id]
+  );
+
+  const reasonParts = [`Relay handoff at ${payload.location}`];
+  if (payload.note) reasonParts.push(payload.note);
+  const reason = reasonParts.join(" | ");
+
+  await query(
+    `INSERT INTO load_assignment_history (load_id, old_trailer_id, new_trailer_id, old_truck_id, new_truck_id,
+      old_driver_id, new_driver_id, reason, changed_by)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9)`,
+    [
+      id,
+      old.assigned_trailer,
+      old.assigned_trailer,
+      old.assigned_truck,
+      nextTruckId,
+      old.assigned_driver,
+      payload.new_driver_id,
+      reason,
+      userId
+    ]
+  );
+
+  return result.rows[0];
+}
+
+export async function updateStage(id, payload) {
+  const deliveredAt = payload.stage === "Delivered" ? new Date().toISOString() : null;
+  const result = await query(
+    `UPDATE loads
+     SET stage = $1,
+         customs_cleared_at = COALESCE($2, customs_cleared_at),
+         delivered_at = COALESCE($3, delivered_at),
+         updated_at = NOW()
+     WHERE id = $4
+     RETURNING *`,
+    [payload.stage, payload.customs_cleared_at || null, deliveredAt, id]
+  );
+  return result.rows[0];
+}
+
+export async function switchTrailer(id, newTrailerId, reason, userId) {
+  const current = await query("SELECT assigned_trailer FROM loads WHERE id = $1", [id]);
+  if (!current.rows[0]) return null;
+  const oldTrailerId = current.rows[0].assigned_trailer;
+
+  const result = await query(
+    "UPDATE loads SET assigned_trailer = $1, updated_at = NOW() WHERE id = $2 RETURNING *",
+    [newTrailerId, id]
+  );
+
+  await query(
+    `INSERT INTO load_assignment_history (load_id, old_trailer_id, new_trailer_id, reason, changed_by)
+     VALUES ($1,$2,$3,$4,$5)`,
+    [id, oldTrailerId, newTrailerId, reason, userId]
+  );
+
+  return result.rows[0];
+}
+
+export async function loadHistory(id) {
+  return query(
+    `SELECT h.*,
+            u.name AS changed_by_name,
+            od.full_name AS old_driver_name,
+            nd.full_name AS new_driver_name,
+            ot.unit_number AS old_truck_unit,
+            nt.unit_number AS new_truck_unit,
+            otr.trailer_number AS old_trailer_number,
+            ntr.trailer_number AS new_trailer_number
+     FROM load_assignment_history h
+     LEFT JOIN users u ON u.id = h.changed_by
+     LEFT JOIN drivers od ON od.id = h.old_driver_id
+     LEFT JOIN drivers nd ON nd.id = h.new_driver_id
+     LEFT JOIN trucks ot ON ot.id = h.old_truck_id
+     LEFT JOIN trucks nt ON nt.id = h.new_truck_id
+     LEFT JOIN trailers otr ON otr.id = h.old_trailer_id
+     LEFT JOIN trailers ntr ON ntr.id = h.new_trailer_id
+     WHERE load_id = $1
+     ORDER BY changed_at DESC`,
+    [id]
+  );
+}
+
+export async function removeLoad(id) {
+  const result = await query("DELETE FROM loads WHERE id = $1 RETURNING id", [id]);
+  return result.rows[0];
+}

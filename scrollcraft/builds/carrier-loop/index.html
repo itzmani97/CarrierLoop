@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrier Loop TMS - Uncapped Logistics</title>
+  <link rel="stylesheet" href="scrollcraft.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Folio navigation header -->
+  <header class="folio-header">
+    <a href="#" class="folio-wordmark">CARRIER LOOP</a>
+    <span class="folio-index" id="folio-index-tag">ACT I / III</span>
+  </header>
+
+  <!-- Act 1: The Split Hero (Establishing the 50/50 balance) -->
+  <section data-sc-act="flow" id="act-hero">
+    <div class="sc-stage">
+      <div class="split-stage-wrapper">
+        
+        <!-- Left Legacy side -->
+        <div class="col-half col-legacy" style="width: 50%;">
+          <span class="mono-tag" style="color: var(--sc-error);">Traditional TMS</span>
+          <h1 class="display-title" style="color: var(--sc-error);">The Capped Tax</h1>
+          <p class="prose-desc">Logistics platforms charge you per user, per truck, and per load. As your fleet scales, your overhead multiplies. The system punishes growth.</p>
+        </div>
+
+        <!-- Divider line -->
+        <div class="split-divider" style="left: 50%;"></div>
+
+        <!-- Right Carrier Loop side -->
+        <div class="col-half col-loop" style="width: 50%;">
+          <span class="mono-tag" style="color: var(--sc-accent-soft);">Carrier Loop</span>
+          <h1 class="display-title">The Open Loop</h1>
+          <p class="prose-desc">A transportation system with zero friction. Flat-rate pricing, unlimited fleet users, and fully automated dispatch workflows.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 2: Tension (Operational limits vs operational freedom) -->
+  <section data-sc-act="pin" data-sc-span="1.2" id="act-tension">
+    <div class="sc-stage">
+      <div class="split-stage-wrapper" id="tension-stage-wrapper">
+        
+        <!-- Left Legacy Tension Column -->
+        <div class="col-half col-legacy" id="col-legacy-tension" style="width: 50%;">
+          <span class="mono-tag" style="color: var(--sc-error);">Infrastructure Limits</span>
+          <h2 class="section-subtitle" style="color: var(--sc-error);">System Capped</h2>
+          <p class="prose-desc">Administrative friction and manual updates stop operations in their tracks.</p>
+          
+          <div class="tension-grid">
+            <div class="tension-log-item" id="legacy-warn-1">
+              <span class="log-status log-err">LIMIT REACHED</span>
+              <span style="color: var(--sc-ink);">User cap exceeded (40/40 seats). Dispatcher blocked.</span>
+            </div>
+            <div class="tension-log-item" id="legacy-warn-2">
+              <span class="log-status log-err">FAILED ROUTING</span>
+              <span style="color: var(--sc-ink);">Manual distance recalculation required for Somerset load.</span>
+            </div>
+            <div class="tension-log-item" id="legacy-warn-3">
+              <span class="log-status log-err">BILLING LOCK</span>
+              <span style="color: var(--sc-ink);">Invoice generation requires tier 4 contract upgrade.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider line -->
+        <div class="split-divider" id="split-divider-tension" style="left: 50%;"></div>
+
+        <!-- Right Carrier Loop Tension Column -->
+        <div class="col-half col-loop" id="col-loop-tension" style="width: 50%;">
+          <span class="mono-tag" style="color: var(--sc-accent-soft);">Automated Telemetry</span>
+          <h2 class="section-subtitle">Continuous Loop</h2>
+          <p class="prose-desc">Events process in real-time, handling dispatch, miles, and invoicing instantly.</p>
+
+          <div class="tension-grid">
+            <div class="tension-log-item" id="loop-log-1">
+              <span class="log-status log-success">DISPATCHED</span>
+              <span>Truck #402 dispatched to Hamburg, NY (automatic mileage calculated).</span>
+            </div>
+            <div class="tension-log-item" id="loop-log-2">
+              <span class="log-status log-success">AUTO-INVOICE</span>
+              <span>INV-10942 generated and transmitted to C.H. Robinson via API.</span>
+            </div>
+            <div class="tension-log-item" id="loop-log-3">
+              <span class="log-status log-success">UNLIMITED</span>
+              <span>New dispatcher onboarded. System seats: 41 (no cost adjustment).</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Act 3: The Collapse (The legacy column collapses completely) -->
+  <section data-sc-act="pin" data-sc-span="1.4" id="act-collapse">
+    <div class="sc-stage">
+      <div class="split-stage-wrapper" id="collapse-stage-wrapper">
+        
+        <!-- Left collapsing column -->
+        <div class="col-half col-legacy" id="col-legacy-collapse" style="width: 50%; opacity: 1;">
+          <div id="legacy-collapse-content">
+            <span class="mono-tag">Legacy Billing</span>
+            <h2 class="section-subtitle" style="color: var(--sc-error);">Calculated Overhead</h2>
+            <div class="status-indicator-container">
+              <div class="indicator-bubble" style="border-color: rgba(239,68,68,0.2);">50 Trucks: $750/mo</div>
+              <div class="indicator-bubble" style="border-color: rgba(239,68,68,0.2);">200 Trucks: $3,000/mo</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider line -->
+        <div class="split-divider" id="split-divider-collapse" style="left: 50%;"></div>
+
+        <!-- Right expanding column -->
+        <div class="col-half col-loop" id="col-loop-collapse" style="width: 50%; padding-left: 8%;">
+          
+          <!-- Mid-section preview: equal balance -->
+          <div id="loop-collapse-content-pre" style="opacity: 1; transition: opacity 0.3s;">
+            <span class="mono-tag" style="color: var(--sc-accent-soft);">Flat Pricing</span>
+            <h2 class="section-subtitle">Simplified Infrastructure</h2>
+            <div class="status-indicator-container">
+              <div class="indicator-bubble" style="border-color: rgba(16,185,129,0.2); color: var(--sc-success);">Any Fleet Size: $199/mo</div>
+            </div>
+          </div>
+
+          <!-- Final full-page CTA (fades in once divider collapsed) -->
+          <div id="loop-collapse-content-final" style="display: none; opacity: 0; position: absolute; left: 8%; right: 8%;">
+            <span class="mono-tag" style="color: var(--sc-accent-soft);">The Open Loop</span>
+            <h1 class="display-title" style="font-size: clamp(2.5rem, 5vw, 6rem);">Unlimited Scale.<br>$199 / Month Flat.</h1>
+            <p class="prose-desc" style="font-size: 1.2rem; max-width: 56ch;">Manage drivers, dispatch loads, handle maintenance logs, and compile invoices without limits. Stop calculating per-user seats.</p>
+            
+            <div class="collapse-cta-box">
+              <span style="font-size: 13px; font-family: var(--sc-mono); text-transform: uppercase; color: var(--sc-ink-soft);">Register your dispatch domain</span>
+              <form class="real-input-wrapper" onsubmit="event.preventDefault(); alert('Domain registered');">
+                <input type="email" class="real-email-input" required placeholder="Enter your business email">
+                <button type="submit" class="real-submit-button">Create Flat-Rate Account</button>
+              </form>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Script setup -->
+  <script src="scrollcraft.js"></script>
+  <script>
+    // Initialize ScrollCraft instance
+    const sc = ScrollCraft();
+
+    const folioIndex = document.getElementById('folio-index-tag');
+
+    // Act 2 Elements
+    const dividerTension = document.getElementById('split-divider-tension');
+    const colLegacyTension = document.getElementById('col-legacy-tension');
+    const colLoopTension = document.getElementById('col-loop-tension');
+    const legacyWarn1 = document.getElementById('legacy-warn-1');
+    const legacyWarn2 = document.getElementById('legacy-warn-2');
+    const legacyWarn3 = document.getElementById('legacy-warn-3');
+    const loopLog1 = document.getElementById('loop-log-1');
+    const loopLog2 = document.getElementById('loop-log-2');
+    const loopLog3 = document.getElementById('loop-log-3');
+
+    // Act 3 Elements
+    const dividerCollapse = document.getElementById('split-divider-collapse');
+    const colLegacyCollapse = document.getElementById('col-legacy-collapse');
+    const colLoopCollapse = document.getElementById('col-loop-collapse');
+    const legacyCollapseContent = document.getElementById('legacy-collapse-content');
+    const loopCollapsePre = document.getElementById('loop-collapse-content-pre');
+    const loopCollapseFinal = document.getElementById('loop-collapse-content-final');
+
+    // Custom tick function to hook divider lines directly to scroll progress
+    function frameTick() {
+      if (!sc || !sc.acts) return;
+
+      const actHero = sc.acts[0];
+      const actTension = sc.acts[1];
+      const actCollapse = sc.acts[2];
+
+      // 1. Act Navigation / Index Folio updates
+      if (actHero && actHero.p > 0 && actHero.p < 1) {
+        folioIndex.innerText = "ACT I / III";
+      } 
+      else if (actTension && actTension.p > 0 && actTension.p < 1) {
+        folioIndex.innerText = "ACT II / III";
+
+        // Act 2: Sub-element cues reveal based on progress
+        // Left Column (Legacy warnings)
+        legacyWarn1.style.opacity = actTension.p > 0.15 ? '1' : '0.1';
+        legacyWarn2.style.opacity = actTension.p > 0.45 ? '1' : '0.1';
+        legacyWarn3.style.opacity = actTension.p > 0.75 ? '1' : '0.1';
+
+        // Right Column (Carrier Loop logs)
+        loopLog1.style.opacity = actTension.p > 0.15 ? '1' : '0.1';
+        loopLog2.style.opacity = actTension.p > 0.45 ? '1' : '0.1';
+        loopLog3.style.opacity = actTension.p > 0.75 ? '1' : '0.1';
+
+        // Animate divider subtly off-center in Tension act to show traditional shrinking
+        const tensionSplitVal = 50 - (actTension.p * 10); // moves from 50% to 40%
+        dividerTension.style.left = `${tensionSplitVal}%`;
+        colLegacyTension.style.width = `${tensionSplitVal}%`;
+        colLoopTension.style.width = `${100 - tensionSplitVal}%`;
+      } 
+      else if (actCollapse && actCollapse.p > 0 && actCollapse.p < 1) {
+        folioIndex.innerText = "ACT III / III";
+
+        // Act 3: Divider slides from 40% down to 0% (Wipe & Collapse)
+        // Map progress from 0 to 0.7 for the divider animation
+        const collapseVal = Math.max(40 - (actCollapse.p * 1.43 * 40), 0); 
+        
+        dividerCollapse.style.left = `${collapseVal}%`;
+        colLegacyCollapse.style.width = `${collapseVal}%`;
+        colLoopCollapse.style.width = `${100 - collapseVal}%`;
+
+        // Fade out legacy content as it collapses
+        if (collapseVal < 10) {
+          legacyCollapseContent.style.opacity = '0';
+          dividerCollapse.style.opacity = '0';
+        } else {
+          legacyCollapseContent.style.opacity = String((collapseVal - 10) / 30);
+          dividerCollapse.style.opacity = '1';
+        }
+
+        // Handle the final CTA reveal transitions
+        if (actCollapse.p > 0.6) {
+          loopCollapsePre.style.opacity = '0';
+          loopCollapsePre.style.display = 'none';
+
+          loopCollapseFinal.style.display = 'block';
+          loopCollapseFinal.style.opacity = String((actCollapse.p - 0.6) / 0.4);
+        } else {
+          loopCollapsePre.style.opacity = String((0.6 - actCollapse.p) / 0.6);
+          loopCollapsePre.style.display = 'block';
+
+          loopCollapseFinal.style.opacity = '0';
+          loopCollapseFinal.style.display = 'none';
+        }
+      }
+
+      requestAnimationFrame(frameTick);
+    }
+
+    // Launch animation frame loop
+    requestAnimationFrame(frameTick);
+  </script>
+</body>
+</html>
